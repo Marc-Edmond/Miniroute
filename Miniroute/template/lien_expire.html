@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniRoute - Lien expiré</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg:#FFF9F2; --ink:#1f2a2e; --ink-soft:#51606a; --primary:#0f766e; --primary-dark:#0b5f59; }
+        *{box-sizing:border-box}
+        body{margin:0;min-height:100vh;font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);display:grid;place-items:center;padding:24px;overflow:hidden}
+        body::before{content:"";position:fixed;width:300px;height:300px;right:-70px;top:-70px;background:radial-gradient(circle at 30% 30%,#ffe0a3,#ffd166);border-radius:999px;opacity:.55;z-index:-1}
+        body::after{content:"";position:fixed;width:240px;height:240px;left:-70px;bottom:40px;background:radial-gradient(circle at 30% 30%,#ffc2b3,#ff9f8a);border-radius:999px;opacity:.35;z-index:-1}
+        .card{width:min(100%,500px);background:#fff;border:2px solid #efe4d5;border-radius:22px;padding:34px 28px;box-shadow:0 10px 30px rgba(31,42,46,.08);position:relative;text-align:center}
+        .card::before{content:"";position:absolute;top:14px;left:24px;right:24px;height:6px;background:linear-gradient(90deg,#ffd166 0 30%,#ffd9cf 30% 60%,#cfe9e5 60% 100%);border-radius:999px}
+        .brand{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;text-decoration:none;color:var(--ink)}
+        .mark{width:40px;height:40px;background:var(--primary);color:#fff;border-radius:13px;display:grid;place-items:center;font-size:1.2rem;transform:rotate(-6deg);box-shadow:0 6px 0 #cfe7e3}
+        .name{font-family:'Fredoka',system-ui,sans-serif;font-size:1.5rem;font-weight:700}
+        .name span{color:var(--primary)}
+        .icon{width:84px;height:84px;margin:10px auto 18px;background:#fff3ef;border:2px solid #f6d8d2;border-radius:24px;display:grid;place-items:center;font-size:2.2rem}
+        h1{font-family:'Fredoka',system-ui,sans-serif;font-size:2rem;line-height:1.15;margin:0 0 10px;color:#d45a4a}
+        p{margin:0 0 22px;color:var(--ink-soft);line-height:1.7}
+        .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;font:inherit;font-weight:700;border-radius:12px;background:var(--primary);color:#fff;text-decoration:none;box-shadow:0 4px 0 #cfe0dd;min-height:48px}
+        .btn:hover{background:var(--primary-dark)}
+        .small{margin-top:16px;font-size:.88rem;color:#7a868d}
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="brand">
+            <div class="mark">↗</div>
+            <div class="name">Mini<span>Route</span></div>
+        </div>
+        <div class="icon">⏳</div>
+        <h1>Ce lien a fait son temps</h1>
+        <p>Ce partage n'est plus disponible. Il a peut-être expiré ou atteint son nombre maximum de visites.</p>
+        <a class="btn" href="/connexion.html">Aller sur MiniRoute</a>
+        <p class="small">Tu peux créer ton propre lien en quelques secondes.</p>
+    </div>
+</body>
+</html>

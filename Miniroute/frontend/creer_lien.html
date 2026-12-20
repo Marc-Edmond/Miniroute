@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="manifest" href="/manifest.json">
+    <title>MiniRoute - Partage sécurisé</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a class="brand" href="accueil.html">
+                <div class="brand-mark">↗</div>
+                <div class="brand-name">Mini<span>Route</span></div>
+            </a>
+            <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links">
+                <a class="nav-link" data-page="qr_code.html" href="qr_code.html">QR Code</a>
+                <a class="nav-link" data-page="apropos.html" href="apropos.html">À propos</a>
+                <a class="nav-link" data-page="accueil.html" href="accueil.html">Mes liens</a>
+                <a class="nav-link" data-page="creer_lien.html" href="creer_lien.html">Nouveau lien</a>
+                <a class="nav-link" data-page="admin_demandes.html" href="admin_demandes.html">Admin</a>
+                <button class="nav-link nav-logout" id="nav-logout" type="button">Se déconnecter</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-wrap narrow">
+        <div class="page-hero">
+            <p class="eyebrow">✨ Nouveau partage</p>
+            <h1>Créer un lien sécurisé</h1>
+            <p>Partage une URL ou un fichier avec une durée de vie, une limite de clics et un code PIN si tu veux.</p>
+        </div>
+
+        <div id="message-info"></div>
+
+        <div class="card">
+            <form id="form-creation-lien" class="form-stack">
+                <div class="field">
+                    <label for="type_contenu">Que veux-tu partager ?</label>
+                    <select id="type_contenu" name="type_contenu">
+                        <option value="url">Un lien web (URL)</option>
+                        <option value="fichier">Un fichier (photo, vidéo, PDF, doc...)</option>
+                    </select>
+                </div>
+
+                <div id="bloc-url" class="field">
+                    <label for="url_longue">URL à raccourcir</label>
+                    <input type="url" id="url_longue" name="url_longue" placeholder="https://...">
+                </div>
+
+                <div id="bloc-fichier" class="field" style="display: none;">
+                    <label for="fichier">Choisir un fichier</label>
+                    <input type="file" id="fichier" name="fichier" accept="image/*,video/*,.pdf,.doc,.docx,.txt">
+                    <span class="field-hint">Image, vidéo, PDF ou document.</span>
+                </div>
+
+                <div class="field">
+                    <label for="duree">Durée de validité</label>
+                    <select id="duree" name="duree" required>
+                        <option value="">-- Chargement des durées... --</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="max_clics">Nombre maximum de vues/clics (optionnel)</label>
+                    <input type="number" id="max_clics" name="max_clics" min="1" placeholder="Illimité si vide">
+                </div>
+
+                <div class="field">
+                    <label for="code_pin">Code PIN (optionnel)</label>
+                    <input type="password" id="code_pin" name="code_pin" placeholder="Ex: 1234">
+                    <span class="field-hint">Laisse vide pour un lien sans PIN.</span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Générer le lien</button>
+                    <a href="accueil.html" class="btn btn-ghost">Retour</a>
+                </div>
+            </form>
+
+            <div id="resultat-lien"></div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">MiniRoute — des liens simples, propres et sécurisés.</div>
+    </footer>
+    <script src="js/verifier_token.js"></script>
+    <script src="js/qrcode.min.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/logout.js"></script>
+    <script src="js/liens.js"></script>
+    <script src="js/pwa.js"></script>
+</body>
+</html>

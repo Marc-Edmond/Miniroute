@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="manifest" href="/manifest.json">
+    <title>MiniRoute - Demandes d'inscription</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a class="brand" href="accueil.html">
+                <div class="brand-mark">↗</div>
+                <div class="brand-name">Mini<span>Route</span></div>
+            </a>
+            <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            
+            <div class="nav-links">
+                <a class="nav-link" data-page="qr_code.html" href="qr_code.html">QR Code</a>
+                <a class="nav-link" data-page="apropos.html" href="apropos.html">À propos</a>
+                <a class="nav-link" data-page="accueil.html" href="accueil.html">Mes liens</a>
+                <a class="nav-link" data-page="creer_lien.html" href="creer_lien.html">Nouveau lien</a>
+                <a class="nav-link" data-page="admin_demandes.html" href="admin_demandes.html">Admin</a>
+                <button class="nav-link nav-logout" id="nav-logout" type="button">Se déconnecter</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-wrap">
+        <div class="page-hero">
+            <p class="eyebrow">👤 Administration</p>
+            <h1>Demandes d'inscription</h1>
+            <p>Valide ou refuse les nouveaux comptes en attente.</p>
+        </div>
+
+        <div id="message-info"></div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Email</th>
+                        <th>Rôle</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tableau-demandes">
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">MiniRoute — des liens simples, propres et sécurisés.</div>
+    </footer>
+    <script src="js/verifier_token.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/logout.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/pwa.js"></script>
+</body>
+</html>

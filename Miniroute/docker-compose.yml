@@ -1,0 +1,75 @@
+services:
+  # 1. LOAD BALANCER NGINX + FRONTEND
+  nginx:
+    image: nginx:alpine
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./frontend:/usr/share/nginx/html
+      - ./js:/usr/share/nginx/html/js:ro
+    depends_on:
+      - backend
+
+  # 2. TON API PYTHON FLASK (Scalable horizontalement)
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: always
+    env_file:
+      - ./backend/.env
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_NAME: miniroute
+      DB_PASSWORD: root_password_123
+      REDIS_HOST: redis
+      MINIO_ENDPOINT: http://minio:9000
+      TEMPLATE_FOLDER: template
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      minio:
+        condition: service_started
+
+  # 3. BASE DE DONNÉES MYSQL
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_123
+      MYSQL_DATABASE: miniroute
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # 4. CACHE MÉMOIRE REDIS
+  redis:
+    image: redis:latest
+    restart: always
+
+  # 5. STOCKAGE FICHIERS MINIO (S3)
+  minio:
+    image: coollabsio/minio:latest
+    restart: always
+    ports:
+      - "9001:9001" # Console d'administration web MinIO
+    environment:
+      MINIO_ROOT_USER: admin_miniroute
+      MINIO_ROOT_PASSWORD: password_miniroute_123
+    volumes:
+      - minio_data:/data
+    command: server /data --console-address ":9001"
+
+volumes:
+  mysql_data:
+  minio_data:

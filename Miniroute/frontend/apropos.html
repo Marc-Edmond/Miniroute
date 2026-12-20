@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="manifest" href="/manifest.json">
+    <title>MiniRoute - À propos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a class="brand" href="accueil.html">
+                <div class="brand-mark">↗</div>
+                <div class="brand-name">Mini<span>Route</span></div>
+            </a>
+            <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links">
+                <a class="nav-link" data-page="qr_code.html" href="qr_code.html">QR Code</a>
+                <a class="nav-link" data-page="apropos.html" href="apropos.html">À propos</a>
+                <a class="nav-link" data-page="connexion.html" data-auth="guest" href="connexion.html">Connexion</a>
+                <a class="nav-link nav-cta" data-page="inscription.html" data-auth="guest" href="inscription.html">Créer un compte</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-wrap narrow">
+        <div class="page-hero">
+            <p class="eyebrow">💚 À propos</p>
+            <h1>MiniRoute, c’est quoi ?</h1>
+            <p>Un petit outil pour partager des liens et des fichiers sans laisser traîner ses données sur internet.</p>
+        </div>
+
+        <div class="card">
+            <p>MiniRoute transforme une longue URL en un lien court, facile à copier et à envoyer. Tu choisis sa durée de vie, son nombre de visites maximum, et tu peux ajouter un code PIN.</p>
+            <p>Les liens expirent tout seuls : après un délai, le partage n’est plus accessible. Les fichiers sont stockés dans MinIO et ne sont accessibles que via une URL temporaire.</p>
+
+            <div class="stack mt-2">
+                <p>🔗 <strong>Des liens courts</strong> propres et faciles à partager</p>
+                <p>⏳ <strong>Une durée de vie</strong> que tu décides, puis plus rien</p>
+                <p>🔐 <strong>Un code PIN</strong> pour les partages sensibles</p>
+                <p>📁 <strong>Des fichiers</strong> envoyés sans compte externe</p>
+                <p>📱 <strong>Une appli installable</strong> depuis ton navigateur</p>
+            </div>
+
+            <div class="form-actions mt-2">
+                <a href="connexion.html" class="btn btn-primary">Se connecter</a>
+                <a href="inscription.html" class="btn btn-outline">Créer un compte</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">MiniRoute — des liens simples, propres et sécurisés.</div>
+    </footer>
+    <script src="js/logout.js"></script>
+   
+    <script src="js/app.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/pwa.js"></script>
+</body>
+</html>

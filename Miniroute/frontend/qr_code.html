@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="manifest" href="/manifest.json">
+    <title>MiniRoute - QR Code</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a class="brand" href="accueil.html">
+                <div class="brand-mark">↗</div>
+                <div class="brand-name">Mini<span>Route</span></div>
+            </a>
+            <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links" id="nav_links">
+                <a class="nav-link" data-page="qr_code.html" href="qr_code.html">QR Code</a>
+                <a class="nav-link" data-page="apropos.html" href="apropos.html">À propos</a>
+                <a class="nav-link" data-page="accueil.html" href="accueil.html">Mes liens</a>
+                <a class="nav-link" data-page="creer_lien.html" href="creer_lien.html">Nouveau lien</a>
+                <a class="nav-link" data-page="admin_demandes.html" href="admin_demandes.html">Admin</a>
+
+                <a class="nav-link" data-page="connexion.html" data-auth="guest" href="connexion.html">Connexion</a>
+                <a class="nav-link nav-cta" data-page="inscription.html" data-auth="guest" href="inscription.html">Créer un compte</a>
+                <button class="nav-link nav-logout" id="nav-logout" type="button">Se déconnecter</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-wrap auth">
+        <div class="card auth-card">
+
+            <div id="zone-erreurs"></div>
+            <div id="succes"></div>
+
+            <form id="form-qr" class="form-stack">
+
+                <div id="bloc-url" class="field">
+                    <label for="url_longue">URL à raccourcir</label>
+                    <input type="url" id="url_longue" name="url_longue" placeholder="https://...">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="qr_btn" class="btn btn-primary">Crée QR Code</button>
+                </div>
+            </form>
+
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">MiniRoute — des liens simples, propres et sécurisés.</div>
+    </footer>
+    <script src="js/logout.js"></script>
+    <script src="js/jspdf.umd.min.js"></script>
+    <script src="js/qrcode.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/qr_code.js"></script>
+    <script src="js/pwa.js"></script>
+</body>
+</html>

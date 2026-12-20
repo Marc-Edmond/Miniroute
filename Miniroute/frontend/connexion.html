@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="manifest" href="/manifest.json">
+    <title>MiniRoute - Connexion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a class="brand" href="connexion.html">
+                <div class="brand-mark">↗</div>
+                <div class="brand-name">Mini<span>Route</span></div>
+            </a>
+            <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links">
+                <a class="nav-link" data-page="qr_code.html" href="qr_code.html">QR Code</a>
+                <a class="nav-link" data-page="apropos.html" href="apropos.html">À propos</a>
+                <a class="nav-link" data-page="connexion.html" data-auth="guest" href="connexion.html">Connexion</a>
+                <a class="nav-link nav-cta" data-page="inscription.html" data-auth="guest" href="inscription.html">Créer un compte</a>
+                <!-- <a class="nav-link" data-page="accueil.html" data-auth="user" href="accueil.html">Mes liens</a>
+                <a class="nav-link" data-page="creer_lien.html" data-auth="user" href="creer_lien.html">Nouveau lien</a> -->
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-wrap auth">
+        <div class="card auth-card">
+            <p class="eyebrow" style="display:inline-flex;align-items:center;gap:.5rem;font-weight:700;color:var(--primary);background:#ecf8f5;padding:.45rem .9rem;border-radius:999px;font-size:.85rem;margin-bottom:.9rem;border:1px solid #d6ece7;">🔐 Espace membre</p>
+            <h1>Content de te revoir</h1>
+            <p class="auth-sub">Connecte-toi pour retrouver tes liens et tes partages.</p>
+
+            <div id="zone-erreurs"></div>
+            <div id="succes"></div>
+
+            <form id="form-connexion" class="form-stack">
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="toi@exemple.com" required>
+                </div>
+
+                <div class="field">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" name="password" placeholder="Ton mot de passe" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Se connecter</button>
+                </div>
+            </form>
+
+            <p class="auth-alt">Pas encore de compte ? <a href="inscription.html">Créer un compte</a></p>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">MiniRoute — des liens simples, propres et sécurisés.</div>
+    </footer>
+
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/pwa.js"></script>
+</body>
+</html>

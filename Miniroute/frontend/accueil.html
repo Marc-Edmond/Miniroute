@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="manifest" href="/manifest.json">
+    <title>MiniRoute - Tableau de bord</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a class="brand" href="accueil.html">
+                <div class="brand-mark">↗</div>
+                <div class="brand-name">Mini<span>Route</span></div>
+            </a>
+            <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links">
+                <a class="nav-link" data-page="qr_code.html" href="qr_code.html">QR Code</a>
+                <a class="nav-link" data-page="apropos.html" href="apropos.html">À propos</a>
+                <a class="nav-link" data-page="accueil.html" href="accueil.html">Mes liens</a>
+                <a class="nav-link" data-page="creer_lien.html" href="creer_lien.html">Nouveau lien</a>
+                <a class="nav-link" data-page="admin_demandes.html" href="admin_demandes.html">Admin</a>
+
+                <button class="nav-link nav-logout" id="nav-logout" type="button">Se déconnecter</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-wrap">
+        <div class="page-hero hero-row">
+            <div>
+                <p class="eyebrow">📋 Ton espace</p>
+                <h1>Mes liens partagés</h1>
+                <p>Retrouve tous tes liens, renouvelle-les ou fais le ménage en un clic.</p>
+            </div>
+            <div class="btn-row">
+                <a href="creer_lien.html" class="btn btn-primary">+ Créer un lien</a>
+                <button type="button" class="btn btn-outline" onclick="seDeconnecter()">Se déconnecter</button>
+            </div>
+        </div>
+
+        <div id="message-info"></div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Lien court</th>
+                        <th>Destination / Fichier</th>
+                        <th>Durée (s)</th>
+                        <th>Clics effectués</th>
+                        <th>Statut</th>
+                        <th>Type</th>
+                        <th>Copier</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="liste-mes-liens">
+                    <!-- Les liens de l'utilisateur seront injectés ici par accueil.js -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">MiniRoute — des liens simples, propres et sécurisés.</div>
+    </footer>
+    <script src="js/verifier_token.js"></script>
+    <script src="js/qrcode.min.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/guard.js"></script>
+    <script src="js/logout.js"></script>
+    <script src="js/accueil.js"></script>
+    <script src="js/pwa.js"></script>
+</body>
+</html>
