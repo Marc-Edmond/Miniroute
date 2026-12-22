@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://miniroute.onrender.com";
+var API_BASE_URL = "https://miniroute.onrender.com";
 
 async function verification() {
     const token_actuele = sessionStorage.getItem('token_user');
