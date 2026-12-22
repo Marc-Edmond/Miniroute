@@ -37,6 +37,7 @@ def add_cors_headers(response):
         "http://127.0.0.1:8000",
         "http://localhost",
         "http://127.0.0.1",
+        "https://onrender.com",
     }
     if origin in allowed:
         response.headers['Access-Control-Allow-Origin'] = origin

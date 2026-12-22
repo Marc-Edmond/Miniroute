@@ -1,3 +1,4 @@
+const API_BASE_URL = "https://onrender.com";
 
 document.addEventListener('DOMContentLoaded',async()=>{
     let token =sessionStorage.getItem('token_user')
@@ -18,7 +19,7 @@ if (message_succes_connect) {
 }
 
     try {
-        let reponse = await fetch("/MiniRoute/accueil", {
+        let reponse = await fetch(`${API_BASE_URL}/MiniRoute/accueil`, {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`
@@ -87,7 +88,7 @@ async function supprimerLien(code) {
     const msgInfo = document.getElementById('message-info');
 
     try {
-        const reponse = await fetch(`/MiniRoute/supprimer-lien/${code}`, {
+        const reponse = await fetch(`${API_BASE_URL}/MiniRoute/supprimer-lien/${code}`, {
             method: 'DELETE',
             headers: { 'Authorization': `Bearer ${token}` }
         });
@@ -118,7 +119,7 @@ async function renouvelerLien(code, dureeSecondes) {
     const msgInfo = document.getElementById('message-info');
 
     try {
-        const reponse = await fetch(`/MiniRoute/renouveler-lien/${code}`, {
+        const reponse = await fetch(`${API_BASE_URL}/MiniRoute/renouveler-lien/${code}`, {
             method: 'PUT',
             headers: {
                 'Authorization': `Bearer ${token}`,
@@ -193,7 +194,7 @@ async function modifierLien(code, ancienneUrl) {
 
     const token = sessionStorage.getItem('token_user');
    try {
-    const reponse = await fetch(`/MiniRoute/modifier-lien/${code}`, {
+    const reponse = await fetch(`${API_BASE_URL}/MiniRoute/modifier-lien/${code}`, {
         method: 'GET',
         headers: {
             'Authorization': `Bearer ${token}`,

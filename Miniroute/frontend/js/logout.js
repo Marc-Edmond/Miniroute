@@ -1,5 +1,5 @@
-// Les pages publiques (QR Code, À propos) restent accessibles sans token.
-// Seules les pages protégées renvoient vers la connexion.
+const API_BASE_URL = "https://onrender.com";
+
 document.addEventListener('DOMContentLoaded', () => {
     const token = sessionStorage.getItem('token_user');
     const page = (window.location.pathname.split('/').pop() || '').toLowerCase();
@@ -15,7 +15,7 @@ async function seDeconnecter() {
     const msgInfo = document.getElementById('message-info');
 
     try {
-        const reponse = await fetch('/MiniRoute/deconnexion', {
+        const reponse = await fetch(`${API_BASE_URL}/MiniRoute/deconnexion`, {
             method: 'POST',            
             headers: {
                 'Authorization': `Bearer ${token}`

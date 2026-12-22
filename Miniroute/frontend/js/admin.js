@@ -1,3 +1,5 @@
+const API_BASE_URL = "https://onrender.com";
+
 document.addEventListener('DOMContentLoaded',async ()=>{
     let token =sessionStorage.getItem('token_user')
     let  tbody = document.getElementById('tableau-demandes');
@@ -8,7 +10,7 @@ document.addEventListener('DOMContentLoaded',async ()=>{
         return
     }
 try{
-    let reponse = await fetch('/MiniRoute/demande/inscription',{
+    let reponse = await fetch(`${API_BASE_URL}/MiniRoute/demande/inscription`,{
         method:"GET",
         headers:{'Authorization': `Bearer ${token}`}
     })
@@ -60,7 +62,7 @@ async function validerUtilisateur(id_user){
     const msgInfo = document.getElementById('message-info');
     try {
 
-        let reponse = await fetch(`/MiniRoute/update/user/${id_user}`, {
+        let reponse = await fetch(`${API_BASE_URL}/MiniRoute/update/user/${id_user}`, {
             method: 'PUT',
             headers: {
                 'Authorization': `Bearer ${token}`

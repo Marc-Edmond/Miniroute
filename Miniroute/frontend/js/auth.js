@@ -1,9 +1,12 @@
+
+const API_BASE_URL = "https://onrender.com";
+
 const formInscription = document.getElementById('form-inscription');
 if (formInscription) {
 formInscription.addEventListener('submit',async(e)=>{
 e.preventDefault()
 
-let reponse=await fetch('/MiniRoute/inscription',{
+let reponse=await fetch(`${API_BASE_URL}/MiniRoute/inscription`,{
     method:"POST",
     headers:{ 'Content-Type': 'application/json' },
 
@@ -81,7 +84,7 @@ const formConnexion = document.getElementById('form-connexion');
 if (formConnexion) {
 formConnexion.addEventListener('submit',async(e)=>{
     e.preventDefault()
-    let reponse=await fetch('/MiniRoute/connexion',{
+    let reponse=await fetch(`${API_BASE_URL}/MiniRoute/connexion`,{
         method:"POST",
         credentials: 'include',
         headers:{'Content-Type': 'application/json'},

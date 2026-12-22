@@ -1,10 +1,12 @@
+const API_BASE_URL = "https://onrender.com";
+
 document.addEventListener('DOMContentLoaded', async () => {
     const token = sessionStorage.getItem('token_user');
     const selectDuree = document.getElementById('duree');
     const msgInfo = document.getElementById('message-info');
 
     try {
-        const reponse = await fetch('/MiniRoute/creation/lien', {
+        const reponse = await fetch(`${API_BASE_URL}/MiniRoute/creation/lien`, {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`
@@ -81,7 +83,7 @@ document.getElementById('form-creation-lien').addEventListener('submit', async (
     }
 
     try {
-        let reponse = await fetch("/MiniRoute/creation/lien", {
+        let reponse = await fetch(`${API_BASE_URL}/MiniRoute/creation/lien`, {
             method: 'POST',
             headers: {
                 'Authorization': `Bearer ${token}`

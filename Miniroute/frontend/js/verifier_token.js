@@ -1,3 +1,5 @@
+const API_BASE_URL = "https://onrender.com";
+
 async function verification() {
     const token_actuele = sessionStorage.getItem('token_user');
 
@@ -7,7 +9,7 @@ async function verification() {
     }
 
     try {
-        const reponse = await fetch('/MiniRoute/demande-token', {
+        const reponse = await fetch(`${API_BASE_URL}/MiniRoute/demande-token`, {
             method: "GET",
             headers: {
                 'Authorization': `Bearer ${token_actuele}`
@@ -34,7 +36,7 @@ async function verification() {
                 // le backend renvoie le token (propre) dans donnees
                 const tokenPourRenouveler = resultat.donnees || token_actuele;
 
-                const demande = await fetch('/MiniRoute/renouveler-token', {
+                const demande = await fetch(`${API_BASE_URL}/MiniRoute/renouveler-token`, {
                     method: "POST",
                     headers: { 'Authorization': `Bearer ${tokenPourRenouveler}` }
                 });
