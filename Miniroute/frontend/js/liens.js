@@ -5,6 +5,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     const selectDuree = document.getElementById('duree');
     const msgInfo = document.getElementById('message-info');
 
+    if (!token) {
+        msgInfo.textContent = "Veuillez vous connecter pour créer un lien.";
+        window.location.href = "connexion.html";
+        return;
+    }
+
     try {
         const reponse = await fetch(`${API_BASE_URL}/MiniRoute/creation/lien`, {
             method: 'GET',
@@ -13,22 +19,18 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         });
 
+        if (reponse.status === 401) {
+            sessionStorage.removeItem('token_user');
+            window.location.href = "connexion.html";
+            return;
+        }
+
         const resultat = await reponse.json();
 
         if (resultat.succes) {
             const durees = resultat.donnees.donnee; 
             let nouveau=Object.entries(durees)
             selectDuree.innerHTML = ''; 
-
-            // for (const [libelle, secondes] of Object.entries(durees)) {
-            //     const option = document.createElement('option');
-            //     option.value = secondes;      
-            //     option.textContent = libelle; 
-            //     selectDuree.appendChild(option);
-            // }
-
-            // console.log(`Les valeurs des durée ${resultat}`);
-            
 
             nouveau.forEach(element=> {
                 let option=document.createElement('option')
@@ -37,10 +39,13 @@ document.addEventListener('DOMContentLoaded', async () => {
                 selectDuree.appendChild(option)
             });
         } else {
-            msgInfo.textContent = resultat.message;
+            selectDuree.innerHTML = '<option value="">Impossible de charger les durées</option>';
+            msgInfo.textContent = resultat.message || "Erreur lors du chargement des durées.";
         }
     } catch (erreur) {
-        msgInfo.textContent = "Erreur lors du chargement des durées.";
+        console.error("Erreur chargement durées :", erreur);
+        selectDuree.innerHTML = '<option value="">Erreur lors du chargement des durées</option>';
+        msgInfo.textContent = "Erreur lors du chargement des durées. ";
     }
 });
 

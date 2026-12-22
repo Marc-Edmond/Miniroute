@@ -20,6 +20,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         const rep = await fetch(`${API_BASE_URL}/MiniRoute/creation/lien`, {
             headers: { 'Authorization': `Bearer ${token}` }
         });
+        if (rep.status === 401) {
+            sessionStorage.removeItem('token_user');
+            window.location.href = "connexion.html";
+            return;
+        }
         const res = await rep.json();
         if (res.succes) {
             selectDuree.innerHTML = '';
@@ -29,9 +34,14 @@ document.addEventListener('DOMContentLoaded', async () => {
                 option.textContent = libelle;
                 selectDuree.appendChild(option);
             }
+        } else {
+            selectDuree.innerHTML = '<option value="">Impossible de charger les durées</option>';
+            document.getElementById('message-info').textContent = res.message || "Erreur lors du chargement des durées.";
         }
     } catch (e) {
         console.error("Erreur chargement durées :", e);
+        selectDuree.innerHTML = '<option value="">Erreur lors du chargement des durées</option>';
+        document.getElementById('message-info').textContent = "Erreur lors du chargement des durées. Vérifiez que le backend est en ligne, puis rechargez la page.";
     }
 
     // 3. Pré-remplir tous les champs du formulaire avec les anciennes valeurs
