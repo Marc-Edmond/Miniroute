@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://onrender.com";
+const API_BASE_URL = "https://miniroute.onrender.com";
 
 document.addEventListener('DOMContentLoaded', async () => {
     const donneesBrutes = sessionStorage.getItem('modification');
@@ -119,7 +119,7 @@ document.getElementById('form-creation-lien').addEventListener('submit', async (
 
         msgInfo.textContent = resultat.message;
         
-        const lienComplet = `${window.location.origin}${resultat.donnees}`;
+        const lienComplet = `${API_BASE_URL}${resultat.donnees}`;
 
         zoneResultat.innerHTML = `
             <p>Votre lien sécurisé : <a href="${lienComplet}" target="_blank">${lienComplet}</a></p>

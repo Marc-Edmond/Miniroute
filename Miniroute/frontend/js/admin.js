@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://onrender.com";
+const API_BASE_URL = "https://miniroute.onrender.com";
 
 document.addEventListener('DOMContentLoaded',async ()=>{
     let token =sessionStorage.getItem('token_user')
@@ -100,7 +100,7 @@ async function supprimerUtilisateur(id_user) {
     const msgInfo = document.getElementById('message-info');
 
     try {
-        let reponse = await fetch(`/MiniRoute/delete/user/${id_user}`, {
+        let reponse = await fetch(`${API_BASE_URL}/MiniRoute/delete/user/${id_user}`, {
             method: 'DELETE',
             headers: {
                 'Authorization': `Bearer ${token}`

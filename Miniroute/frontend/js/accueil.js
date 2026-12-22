@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://onrender.com";
+const API_BASE_URL = "https://miniroute.onrender.com";
 
 document.addEventListener('DOMContentLoaded',async()=>{
     let token =sessionStorage.getItem('token_user')
@@ -42,7 +42,7 @@ if (message_succes_connect) {
             document.getElementById('message-info').textContent=message
         }else if (message == "liste de vos liens") {
           donnees.forEach(lien => {
-            const urlCourte = `/MiniRoute/lien/${lien.reference_lien}`;
+            const urlCourte = `${API_BASE_URL}/MiniRoute/lien/${lien.reference_lien}`;
             const tr = document.createElement('tr');
             tr.id = `lien-row-${lien.reference_lien}`;
 
@@ -77,7 +77,7 @@ if (message_succes_connect) {
 
 function copierLien(params) {
     // Le bouton reçoit un chemin du type /MiniRoute/lien/xxx : on copie l'URL complète.
-    const lienComplet = params.startsWith('http') ? params : `${window.location.origin}${params}`;
+    const lienComplet = params.startsWith('http') ? params : `${API_BASE_URL}${params}`;
     navigator.clipboard.writeText(lienComplet);
 }
 
@@ -141,7 +141,7 @@ async function renouvelerLien(code, dureeSecondes) {
             return;
         } else {
             const donnee = donnees.donnee; // infos du nouveau lien (backend: donnees.donnee)
-            const urlCourte = `/MiniRoute/lien/${donnee.code}`;
+            const urlCourte = `${API_BASE_URL}/MiniRoute/lien/${donnee.code}`;
 
             const row = document.getElementById(`lien-row-${code}`);
             row.id = `lien-row-${donnee.code}`;
@@ -159,7 +159,7 @@ async function renouvelerLien(code, dureeSecondes) {
                 </td>
             `;
 
-            const lienComplet = `${window.location.origin}${donnees.lien}`;
+            const lienComplet = `${API_BASE_URL}${donnees.lien}`;
 
             msgInfo.innerHTML = `
                 <p>${message}</p>

@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://onrender.com";
+const API_BASE_URL = "https://miniroute.onrender.com";
 
 document.addEventListener('DOMContentLoaded', () => {
     const token = sessionStorage.getItem('token_user');
