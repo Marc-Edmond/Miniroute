@@ -38,6 +38,7 @@ def add_cors_headers(response):
         "http://localhost",
         "http://127.0.0.1",
         "https://onrender.com",
+        "https://miniroute-frontend.onrender.com"
     }
     if origin in allowed:
         response.headers['Access-Control-Allow-Origin'] = origin
